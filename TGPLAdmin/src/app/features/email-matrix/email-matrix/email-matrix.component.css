@@ -1,0 +1,19 @@
+/* Email Matrix component styles */
+
+/* Save button: teal background, white text, rounded, subtle shadow */
+.email-matrix-save {
+  background-color: #21c38b !important;
+  border-color: #21c38b !important;
+  color: #fff !important;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);
+  padding: 8px 20px;
+  font-weight: 500;
+}
+
+.email-matrix-save:hover {
+  background-color: #1ab37d !important;
+  border-color: #1ab37d !important;
+  color: #fff !important;
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.2);
+}

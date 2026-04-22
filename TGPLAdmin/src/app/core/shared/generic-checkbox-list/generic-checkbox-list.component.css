@@ -1,0 +1,16 @@
+.selection-list {
+  display: inline-block;          /* allow auto width */
+  width: fit-content;             /* expand to fit the longest label */
+  max-width: 100%;                /* prevent overflow of parent */
+}
+
+.form-check {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  white-space: nowrap;            /* keep checkbox + label on same line */
+}
+
+.form-check-label {
+  white-space: nowrap;            /* prevent wrapping */
+}

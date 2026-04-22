@@ -1,0 +1,19 @@
+<div class="container">
+  <div class="row g-3 align-items-start">
+    <div class="col-md-3">
+      <div class="bg-light border rounded shadow-sm h-100 p-2">
+        <app-generic-checkbox-list #genericUserList [items]="users" displayProp="name" valueProp="id" mode="checkbox"
+          Title="Users" [selectedValues]="selectedUsersIds">
+        </app-generic-checkbox-list>
+      </div>
+    </div>
+
+    <!-- Right Column -->
+    <div class="col-md-9">
+      <div class="bg-white border rounded shadow-sm h-100">
+        <app-generic-form [fields]="fields" [model]="entity" (submitForm)="handleSave($event)"
+          (cancel)="handleCancel()"></app-generic-form>
+      </div>
+    </div>
+  </div>
+</div>

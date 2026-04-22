@@ -1,0 +1,14 @@
+<select
+  *ngIf="branches.length > 1"
+  #branchSelect
+  class="form-select w-100"
+  (change)="OnBranchChange($event)"
+>
+  <option
+    *ngFor="let branch of branches"
+    [value]="branch.id"
+    [ngValue]="branch.id"
+  >
+    {{ branch.name }}
+  </option>
+</select>

@@ -1,0 +1,17 @@
+<div class="container">
+  <!-- col-6 sets the container width to 50%, mx-auto centers the container itself -->
+  <div class="d-grid gap-2 col-6 mx-auto">
+    <!-- btn-lg makes the button big -->
+    <button class="btn btn-primary btn-lg" type="button" (click)="openUpload()">
+      Upload File
+    </button>
+  </div>
+</div>
+
+<app-modal modalId="uploadDataModal" [title]="title">
+  <app-excel-csv-uploader
+    [rules]="uploadRules"
+    (dataValidated)="onDataImported($event)"
+  >
+  </app-excel-csv-uploader>
+</app-modal>

@@ -1,0 +1,8 @@
+<app-generic-form
+  #genericForm
+  [fields]="fields"
+  [model]="entity"
+  [showMap]="showMap"
+  (submitForm)="handleSave($event)"
+  (cancel)="handleCancel()"
+></app-generic-form>

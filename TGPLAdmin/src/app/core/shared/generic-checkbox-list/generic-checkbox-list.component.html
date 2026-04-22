@@ -1,0 +1,19 @@
+<div class="selection-list">
+  <h5 class="list-title text-primary mb-3">
+    {{ Title }}
+  </h5>
+  <div *ngFor="let item of items; let i = index" class="form-check">
+    <input
+      #checkboxRef
+      [id]="'chk_' + i"
+      [value]="item[valueProp]"
+      [type]="mode"
+      class="form-check-input"
+      [name]="mode === 'radio' ? 'selectionGroup' : 'chk_' + i"
+      [checked]="isChecked(item)"
+    />
+    <label class="form-check-label ms-2" [for]="'chk_' + i">
+      {{ item[displayProp] }}
+    </label>
+  </div>
+</div>

@@ -1,0 +1,23 @@
+<div class="card top-entities-widget">
+  <div class="card-header">
+    <h6 class="mb-0">
+      <i class="bi bi-fuel-pump me-2"></i>Top Pumps Today
+    </h6>
+  </div>
+  <div class="card-body">
+    <div class="top-entities-list">
+      <div *ngFor="let pump of topPumps" class="top-entity-row">
+        <div class="entity-info">
+          <div class="entity-name">{{ pump.name }}</div>
+          <div class="entity-trend" *ngIf="pump.trend">
+            <i class="bi" [ngClass]="getTrendIcon(pump.trend)"></i>
+            <span [ngClass]="getTrendClass(pump.trend)">
+              {{ pump.trend.isPositive ? '+' : '' }}{{ pump.trend.changePercent.toFixed(1) }}% vs yesterday
+            </span>
+          </div>
+        </div>
+        <div class="entity-value">{{ pump.label }}</div>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,20 @@
+.calendar {
+  th, td {
+    width: 14.28%;
+    text-align: center;
+  }
+
+  .bg-holiday {
+    background-color: #d1f7d6 !important;
+    border: 1px solid #c0eac0;
+  }
+
+  td {
+    cursor: default;
+    vertical-align: top;
+  }
+}
+
+.card {
+  border-radius: 0.75rem;
+}

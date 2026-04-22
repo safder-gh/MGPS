@@ -1,0 +1,49 @@
+<nav class="navbar-default navbar-static-side" role="navigation">
+  <div class="sidebar-collapse">
+    <ul class="nav metismenu">
+      <li class="nav-header">
+        <div class="profile-element">
+          <span class="block m-t-xs font-bold">
+            {{ userName }}
+          </span>
+        </div>
+      </li>
+
+      <li *ngFor="let menu of menuTree" [class.active]="(menu.expanded && menu.children.length > 0) || isChildActive(menu)">
+        <a *ngIf="menu.children.length > 0; else directMenu"
+           (click)="toggle(menu); $event.preventDefault()"
+           [attr.href]="menu.path === '#' ? '#' : null"
+           [class.active]="menu.expanded || isChildActive(menu)"
+           class="expandable-menu">
+          <i class="{{ menu.icon }}"></i>
+          <span class="nav-label">{{ menu.name }}</span>
+          <span class="expand-icon" [class.expanded]="menu.expanded">
+            <i class="fa fa-chevron-down"></i>
+          </span>
+        </a>
+
+        <ul class="nav nav-second-level"
+            [class.collapse]="!menu.expanded"
+            [class.in]="menu.expanded"
+            *ngIf="menu.children.length > 0">
+          <li *ngFor="let child of menu.children">
+            <a [routerLink]="child.path" 
+               routerLinkActive="active">
+              <i class="{{ child.icon }}" *ngIf="child.icon"></i>
+              {{ child.name }}
+            </a>
+          </li>
+        </ul>
+
+        <ng-template #directMenu>
+          <a [routerLink]="menu.path" 
+             routerLinkActive="active">
+            <i class="{{ menu.icon }}"></i>
+            <span class="nav-label">{{ menu.name }}</span>
+          </a>
+        </ng-template>
+      </li>
+    </ul>
+  </div>
+</nav>
+

@@ -1,0 +1,28 @@
+<app-generic-list
+  [title]="title"
+  [data]="data"
+  [displayedColumns]="columns"
+  [showAddNew]="false"
+  (onAddNew)="onAddNew()"
+  (onEdit)="onEdit($event)"
+  (onDelete)="onDelete($event)"
+  [actions]="actions"
+  (actionClick)="handleAction($event)"
+  (onDelete)="onDelete($event)"
+>
+</app-generic-list>
+<!-- Modal -->
+<app-modal modalId="editDataModal" title="User">
+  <app-customer-form
+    (onSave)="saveData($event)"
+    (onCancel)="onCancel()"
+    [entity]="selectedData"
+  ></app-customer-form>
+</app-modal>
+<app-modal modalId="detailDataModal" [title]="title">
+  <app-generic-view
+    (cancel)="OnCencelDeatil()"
+    [fields]="ViewFields"
+    [model]="ViewModel"
+  ></app-generic-view>
+</app-modal>

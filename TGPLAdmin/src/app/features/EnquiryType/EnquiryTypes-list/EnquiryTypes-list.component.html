@@ -1,0 +1,23 @@
+<app-generic-list
+  [title]="title"
+  [data]="data"
+  [displayedColumns]="columns"
+  [showAddNew]="false"
+  [actions]="additionalActions"
+  (onAddNew)="onAddNew()"
+  (onEdit)="onEdit($event)"
+  (onDelete)="onDelete($event)"
+>
+</app-generic-list>
+<app-modal modalId="emailMatrixModal" title="Email Matrix">
+  @if (emailMatrixModalKey) {
+    <app-email-matrix
+      [categoryId]="emailMatrixCategoryId"
+      [emailType]="emailMatrixEmailType"
+      [initialData]="emailMatrixInitialData"
+      [bulkCategoryIds]="enquiryTypeIdsForBulk"
+      (saveSuccess)="onEmailMatrixSaveSuccess()"
+      (cancel)="onEmailMatrixCancel()"
+    ></app-email-matrix>
+  }
+</app-modal>

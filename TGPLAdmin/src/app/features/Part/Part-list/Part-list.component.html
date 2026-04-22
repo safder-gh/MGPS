@@ -1,0 +1,26 @@
+<app-generic-list
+  [title]="title"
+  [data]="data"
+  [displayedColumns]="columns"
+  (onAddNew)="onAddNew()"
+  (onEdit)="onEdit($event)"
+  (onDelete)="onDelete($event)"
+  (onUpload)="openUpload()"
+  [showUpload]="true"
+>
+</app-generic-list>
+<!-- Modal -->
+<app-modal modalId="editDataModal" [title]="title">
+  <app-Part-form
+    (onSave)="saveData($event)"
+    (onCancel)="onCancel()"
+    [entity]="selectedData"
+  ></app-Part-form>
+</app-modal>
+<app-modal modalId="uploadDataModal" [title]="title">
+  <app-excel-csv-uploader
+    [rules]="uploadRules"
+    (dataValidated)="onDataImported($event)"
+  >
+  </app-excel-csv-uploader>
+</app-modal>

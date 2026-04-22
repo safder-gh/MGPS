@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8"/>
+    <title>TGPL-Admin</title>
+    <base href="/"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <link rel="icon" type="image/png" href="assets/inspinia/img/favicon.png"/>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet"/>
+    <style>
+      #app-splash {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: #ffffff;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        z-index: 9999;
+        font-family: Arial, sans-serif;
+      }
+
+      .spinner {
+        width: 40px;
+        height: 40px;
+        border: 4px solid #eee;
+        border-top: 4px solid #007bff;
+        border-radius: 50%;
+        animation: spin 1s linear infinite;
+        margin-bottom: 10px;
+      }
+
+      @keyframes spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+    </style>
+    <script>
+      // Suppress WebSocket connection errors from browser extensions
+      (function () {
+        const originalError = console.error;
+        console.error = function (...args) {
+          const errorMessage = args.join(" ");
+          // Filter out WebSocket connection errors to localhost:4200
+          if (
+            errorMessage.includes("WebSocket connection to") &&
+            errorMessage.includes("localhost:4200") &&
+            errorMessage.includes("ERR_CONNECTION_REFUSED")
+          ) {
+            return; // Suppress this error
+          }
+          originalError.apply(console, args);
+        };
+      })();
+    </script>
+    <link rel="manifest" href="manifest.webmanifest">
+</head>
+  <body>
+    <div id="app-splash">
+      <div class="spinner"></div>
+      <p>Loading Application...</p>
+    </div>
+    <app-root></app-root>
+    <noscript>Please enable JavaScript to continue using this application.</noscript>
+</body>
+</html>

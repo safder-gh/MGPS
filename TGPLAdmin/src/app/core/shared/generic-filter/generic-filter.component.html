@@ -1,0 +1,103 @@
+<!-- CASE 1: Show inside modal -->
+<ng-container *ngIf="filters.length > 1; else normalContent">
+  <button class="btn btn-primary" (click)="open()">
+    <i class="bi bi-funnel-fill"></i>
+  </button>
+  <app-modal modalId="filterModal" [title]="title">
+    <ng-container>
+      <!-- SAME FORM CONTENT -->
+      <ng-container *ngTemplateOutlet="formContent"></ng-container>
+    </ng-container>
+  </app-modal>
+</ng-container>
+
+<!-- CASE 2: Show form normally (NO modal) -->
+<ng-template #normalContent>
+  <div class="p-3 border rounded bg-light">
+    <ng-container *ngTemplateOutlet="formContent"></ng-container>
+  </div>
+</ng-template>
+
+<!-- SHARED FORM TEMPLATE -->
+<ng-template #formContent>
+  <form [formGroup]="filterForm" (ngSubmit)="onSubmit()">
+    <div class="container row">
+      <div class="col" *ngFor="let field of filters">
+        <ng-container [ngSwitch]="field.type">
+          <label class="form-label fw-bold">{{ field.label }}</label>
+
+          <input
+            *ngSwitchCase="'text'"
+            class="form-control"
+            [readonly]="field.readOnly"
+            [formControlName]="field.key.toString()"
+            type="text"
+          />
+
+          <input
+            *ngSwitchCase="'email'"
+            class="form-control"
+            [formControlName]="field.key.toString()"
+            type="email"
+          />
+
+          <input
+            *ngSwitchCase="'password'"
+            class="form-control"
+            [formControlName]="field.key.toString()"
+            type="password"
+          />
+
+          <input
+            *ngSwitchCase="'number'"
+            class="form-control"
+            [formControlName]="field.key.toString()"
+            type="number"
+          />
+
+          <input
+            *ngSwitchCase="'date'"
+            class="form-control"
+            [readonly]="field.readOnly"
+            [formControlName]="field.key.toString()"
+            type="date"
+          />
+
+          <textarea
+            *ngSwitchCase="'longtext'"
+            class="form-control"
+            [readonly]="field.readOnly"
+            [formControlName]="field.key.toString()"
+          ></textarea>
+
+          <select
+            *ngSwitchCase="'select'"
+            class="form-select"
+            [formControlName]="field.key.toString()"
+          >
+            <option
+              *ngFor="let opt of field.options"
+              [value]="getOptionValue(opt, field.selectInfo!)"
+            >
+              {{ getOptionLabel(opt, field.selectInfo!) }}
+            </option>
+          </select>
+
+          <div *ngSwitchCase="'checkbox'" class="form-check">
+            <input
+              type="checkbox"
+              class="form-check-input"
+              [formControlName]="field.key.toString()"
+            />
+          </div>
+        </ng-container>
+      </div>
+
+      <div class="col">
+        <button class="btn btn-primary" type="submit">
+          <span [innerHTML]="caption"></span>
+        </button>
+      </div>
+    </div>
+  </form>
+</ng-template>

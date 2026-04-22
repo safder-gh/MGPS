@@ -1,0 +1,39 @@
+<app-generic-list
+  [title]="title"
+  [data]="data"
+  [displayedColumns]="columns"
+  [showAddNew]="false"
+  (onAddNew)="onAddNew()"
+  (onEdit)="onEdit($event)"
+  [actions]="actions"
+  (actionClick)="handleAction($event)"
+  [filters]="filters"
+  [defaultValues]="defaultValues"
+  (onFiltered)="onFiltered($event)"
+>
+</app-generic-list>
+<!-- Modal -->
+<app-modal modalId="editDataModal" [title]="title">
+  <app-Complaint-form
+    #ForwordTo
+    (onSave)="saveData($event)"
+    (onCancel)="onCancel()"
+    [entity]="selectedData"
+  ></app-Complaint-form>
+</app-modal>
+<app-modal modalId="editStatusModal" [title]="title">
+  <app-Complaint-form
+    #EditStatus
+    (onSave)="saveStatusData($event)"
+    (onCancel)="onStatusCancel()"
+    [entity]="selectedData"
+    [formType]="'Update'"
+  ></app-Complaint-form>
+</app-modal>
+<app-modal modalId="detailDataModal" [title]="title">
+  <app-generic-view
+    (cancel)="OnCencelDeatil()"
+    [fields]="ViewFields"
+    [model]="ViewModel"
+  ></app-generic-view>
+</app-modal>

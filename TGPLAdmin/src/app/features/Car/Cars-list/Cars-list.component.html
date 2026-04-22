@@ -1,0 +1,39 @@
+<app-generic-list
+  [title]="title"
+  [data]="data"
+  [displayedColumns]="columns"
+  (onAddNew)="onAddNew()"
+  (onEdit)="onEdit($event)"
+  (onDelete)="onDelete($event)"
+  [actions]="actions"
+  [showAddNew]="showAddNew"
+  (onUpload)="openUpload()"
+  [showUpload]="true"
+>
+  <app-generic-pagination
+    [currentPage]="pageNumber"
+    [pageSize]="pageSize"
+    [totalCount]="totalCount"
+    [pageSizeOptions]="[5, 10, 25, 50]"
+    (pageChange)="loadPage($event.pageNumber, $event.pageSize)"
+  ></app-generic-pagination>
+</app-generic-list>
+<!-- Modal -->
+<!-- <app-modal modalId="editDataModal" [title]="title">
+  <app-Car-form
+    (onSave)="saveData($event)"
+    (onCancel)="onCancel()"
+    [entity]="selectedData"
+    [status]="status"
+    [engineType]="engineType"
+  ></app-Car-form>
+</app-modal> -->
+
+<!-- Call Modal Component -->
+<app-modal modalId="uploadDataModal" [title]="title">
+  <app-excel-csv-uploader
+    [rules]="uploadRules"
+    (dataValidated)="onDataImported($event)"
+  >
+  </app-excel-csv-uploader>
+</app-modal>

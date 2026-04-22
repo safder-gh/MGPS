@@ -1,0 +1,243 @@
+.transactions-widget {
+  border: none;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  border-radius: 0.75rem;
+  display: flex;
+  flex-direction: column;
+}
+
+.transactions-widget .card-header {
+  background-color: #fff;
+  border-bottom: 1px solid #e9ecef;
+  padding: 1rem 1.5rem;
+  border-radius: 0.75rem 0.75rem 0 0;
+  flex-shrink: 0;
+}
+
+.transactions-widget .card-header h5 {
+  font-weight: 600;
+  color: #212529;
+  margin: 0;
+  font-size: 1.1rem;
+}
+
+.transactions-widget .card-body {
+  padding: 0;
+  flex: 1;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.system-health-indicator {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  padding: 0.25rem 0.75rem;
+  border-radius: 0.25rem;
+}
+
+.health-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.system-healthy {
+  color: #1ab394;
+  background-color: rgba(26, 179, 148, 0.1);
+}
+
+.system-healthy .health-dot {
+  background-color: #1ab394;
+  box-shadow: 0 0 0 2px rgba(26, 179, 148, 0.3);
+}
+
+.system-warning {
+  color: #f8ac59;
+  background-color: rgba(248, 172, 89, 0.1);
+}
+
+.system-warning .health-dot {
+  background-color: #f8ac59;
+  box-shadow: 0 0 0 2px rgba(248, 172, 89, 0.3);
+}
+
+.system-critical {
+  color: #ed5565;
+  background-color: rgba(237, 85, 101, 0.1);
+}
+
+.system-critical .health-dot {
+  background-color: #ed5565;
+  box-shadow: 0 0 0 2px rgba(237, 85, 101, 0.3);
+}
+
+.transactions-skeleton-loader {
+  padding: 1rem 1.5rem;
+}
+
+.transactions-skeleton-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+  min-height: 70px;
+}
+
+.transactions-skeleton-bar {
+  width: 4px;
+  height: 100%;
+  background-color: #e0e0e0;
+  border-radius: 2px;
+  flex-shrink: 0;
+}
+
+.transactions-skeleton-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding-left: 1rem;
+}
+
+.transactions-skeleton-line {
+  height: 14px;
+  background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+  background-size: 200% 100%;
+  animation: loading 1.5s ease-in-out infinite;
+  border-radius: 4px;
+}
+
+@keyframes loading {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+.chart-empty {
+  text-align: center;
+  color: #6c757d;
+  font-size: 0.9rem;
+}
+
+.pie-wrap {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.pie {
+  width: 160px;
+  height: 160px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.pie.modal-pie {
+  width: 140px;
+  height: 140px;
+}
+
+.pie-legend {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  flex: 1;
+  min-width: 0;
+}
+
+.pie-legend li {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.85rem;
+}
+
+.pie-legend.small li {
+  font-size: 0.75rem;
+}
+
+.legend-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.legend-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.bar-wrap {
+  min-height: 120px;
+}
+
+.bar-chart {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.bar-row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.8rem;
+}
+
+.bar-label {
+  width: 5rem;
+  flex-shrink: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.bar-track {
+  flex: 1;
+  height: 1.25rem;
+  background: #e9ecef;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.bar-fill {
+  height: 100%;
+  border-radius: 4px;
+  min-width: 2px;
+  transition: width 0.3s ease;
+}
+
+.bar-value {
+  width: 5rem;
+  text-align: right;
+  flex-shrink: 0;
+  font-weight: 600;
+  color: #1c84c6;
+}
+
+::ng-deep .dashboard-charts-modal .modal-dialog {
+  max-width: 90vw;
+}
+
+::ng-deep .dashboard-charts-modal .modal-body .card {
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+  border-radius: 0.5rem;
+}
+
+::ng-deep .dashboard-charts-modal .modal-body .card-header {
+  background: #f8f9fa;
+  border-bottom: 1px solid #e9ecef;
+  padding: 0.5rem 0.75rem;
+  font-weight: 600;
+  font-size: 0.9rem;
+}

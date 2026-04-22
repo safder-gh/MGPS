@@ -1,0 +1,8 @@
+{
+    "/api": {
+      "target": "https://dev.makglobalps.com/SKMAPI",
+      "secure": false,
+      "changeOrigin": true,
+      "logLevel": "debug"
+    }
+  }

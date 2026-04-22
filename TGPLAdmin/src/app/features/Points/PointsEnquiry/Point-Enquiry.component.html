@@ -1,0 +1,17 @@
+<app-generic-form
+  [fields]="fields"
+  [model]="entity"
+  [showCancell]="false"
+  [caption]="'Find'"
+  (submitForm)="handleSave($event)"
+  (cancel)="handleCancel()"
+></app-generic-form>
+<app-modal modalId="detailDataModal" [title]="title">
+  <app-generic-view
+    (cancel)="OnCencelDeatil()"
+    (onOtherButton)="OnEarning()"
+    [caption]="'Earn Points'"
+    [fields]="ViewFields"
+    [model]="ViewModel"
+  ></app-generic-view>
+</app-modal>

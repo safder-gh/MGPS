@@ -1,0 +1,16 @@
+<ng-template #popContent
+  ><div *ngFor="let field of popInfo?.fields">
+    <b>{{ field }}</b
+    >:<b>{{ entity[popInfo?.entity][field] }}</b>
+  </div></ng-template
+>
+
+<ng-template #popTitle>Fancy <b>content!!</b></ng-template>
+<button
+  type="button"
+  class="btn btn-outline-secondary"
+  [ngbPopover]="popContent"
+  [popoverTitle]="getTitle()"
+>
+  <span [innerHTML]="caption"></span>
+</button>

@@ -1,0 +1,8 @@
+<div class="bg-white border rounded shadow-sm h-100">
+  <app-generic-form
+    [fields]="fields"
+    [model]="entity"
+    (submitForm)="handleSave($event)"
+    (cancel)="handleCancel()"
+  ></app-generic-form>
+</div>

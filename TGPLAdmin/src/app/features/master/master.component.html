@@ -1,0 +1,14 @@
+<div id="page-wrapper" class="w-100 d-flex flex-column" style="min-height: 100vh; background: #f3f3f4;">
+
+  <!-- Header -->
+  <app-header *ngIf="showLayout"></app-header>
+
+  <!-- Body -->
+  <div class="flex-grow-1 d-flex justify-content-center align-items-center">
+    <router-outlet></router-outlet>
+  </div>
+
+  <!-- Footer -->
+  <app-footer></app-footer>
+
+</div>

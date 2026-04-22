@@ -1,0 +1,20 @@
+<app-generic-list
+  [showAddNew]="false"
+  [title]="title"
+  [data]="data"
+  [displayedColumns]="columns"
+  (onAddNew)="onAddNew()"
+  (onEdit)="onEdit($event)"
+  (onDelete)="onDelete($event)"
+  (actionClick)="handleAction($event)"
+  [actions]="actions"
+>
+</app-generic-list>
+<!-- Modal -->
+<app-modal modalId="editDataModal" [title]="title">
+  <app-loyaltygroup-form
+    (onSave)="saveData($event)"
+    (onCancel)="onCancel()"
+    [entity]="selectedData"
+  ></app-loyaltygroup-form>
+</app-modal>

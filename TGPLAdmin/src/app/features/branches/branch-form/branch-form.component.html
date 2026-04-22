@@ -1,0 +1,57 @@
+<div class="container">
+  <div class="row g-3 align-items-start">
+    <!-- Left Column -->
+    <div class="col-md-2">
+      <div class="bg-light border rounded shadow-sm h-100">
+        <app-generic-checkbox-list
+          #genericServiceList
+          [items]="services"
+          displayProp="name"
+          valueProp="id"
+          mode="checkbox"
+          Title="Services"
+          [selectedValues]="selectedServicesIds"
+        >
+        </app-generic-checkbox-list>
+      </div>
+    </div>
+    <div class="col-md-2">
+      <div class="bg-light border rounded shadow-sm h-100">
+        <app-generic-checkbox-list
+          #genericUserList
+          [items]="users"
+          displayProp="name"
+          valueProp="id"
+          mode="checkbox"
+          Title="Users"
+          [selectedValues]="selectedUsersIds"
+        >
+        </app-generic-checkbox-list>
+      </div>
+    </div>
+
+    <!-- Right Column -->
+    <div class="col-md-8">
+      <div class="bg-white border rounded shadow-sm h-100">
+        <app-generic-form
+          #genericForm
+          [fields]="fields"
+          [model]="entity"
+          (submitForm)="handleSave($event)"
+          (cancel)="handleCancel()"
+        ></app-generic-form>
+      </div>
+    </div>
+  </div>
+  <div class="row">
+    <div class="col-md-12">
+      <app-working-hours
+        #workingHours
+        [preload]="initialRanges"
+        [disabled]="disabledRanges"
+        (rangesChange)="onWorkingHoursChanged($event)"
+      >
+      </app-working-hours>
+    </div>
+  </div>
+</div>

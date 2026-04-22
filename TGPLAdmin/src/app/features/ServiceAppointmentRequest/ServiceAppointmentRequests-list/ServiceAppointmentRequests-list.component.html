@@ -1,0 +1,28 @@
+<app-generic-list
+  [title]="title"
+  [data]="data"
+  [displayedColumns]="columns"
+  (onAddNew)="onAddNew()"
+  (onEdit)="onEdit($event)"
+  [showAddNew]="false"
+  [actions]="actions"
+  (actionClick)="handleAction($event)"
+  [filters]="filters"
+  [defaultValues]="defaultValues"
+  (onFiltered)="onFiltered($event)"
+>
+</app-generic-list>
+<app-modal modalId="editDataModal" [title]="title">
+  <app-ServiceAppointmentRequest-form
+    (onSave)="saveData($event)"
+    (onCancel)="onCancel()"
+    [entity]="selectedData"
+  ></app-ServiceAppointmentRequest-form>
+</app-modal>
+<app-modal modalId="detailDataModal" [title]="title">
+  <app-generic-view
+    (cancel)="OnCencelDeatil()"
+    [fields]="ViewFields"
+    [model]="ViewModel"
+  ></app-generic-view>
+</app-modal>

@@ -1,0 +1,19 @@
+<app-generic-list
+  [title]="title"
+  [data]="data"
+  [actions]="actions"
+  [displayedColumns]="columns"
+  (onAddNew)="onAddNew()"
+  (onEdit)="onEdit($event)"
+  (onDelete)="onDelete($event)"
+  (actionClick)="handleAction($event)"
+>
+</app-generic-list>
+<!-- Modal -->
+<app-modal modalId="editDataModal" [title]="title">
+  <app-PointsSlabMaster-form
+    (onSave)="saveData($event)"
+    (onCancel)="onCancel()"
+    [entity]="selectedData"
+  ></app-PointsSlabMaster-form>
+</app-modal>

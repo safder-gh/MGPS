@@ -1,0 +1,122 @@
+.top-entities-widget {
+  border: none;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  border-radius: 0.75rem;
+}
+
+.top-entities-widget .card-header {
+  background-color: #fff;
+  border-bottom: 1px solid #e9ecef;
+  padding: 0.75rem 1.25rem;
+  border-radius: 0.75rem 0.75rem 0 0;
+}
+
+.top-entities-widget .card-header h6 {
+  font-weight: 600;
+  color: #212529;
+  margin: 0;
+  font-size: 0.95rem;
+}
+
+.top-entities-widget .card-body {
+  padding: 0.75rem 1.25rem;
+}
+
+.top-entities-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.top-entity-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.top-entity-row:last-child {
+  border-bottom: none;
+}
+
+.entity-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.entity-name {
+  font-size: 0.9rem;
+  color: #212529;
+  font-weight: 500;
+}
+
+.entity-trend {
+  font-size: 0.75rem;
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.entity-trend i {
+  font-size: 0.7rem;
+}
+
+.entity-value {
+  font-size: 0.9rem;
+  color: #1c84c6;
+  font-weight: 700;
+}
+
+.chart-empty {
+  text-align: center;
+  color: #6c757d;
+  font-size: 0.9rem;
+}
+
+.pie-wrap {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.pie {
+  width: 160px;
+  height: 160px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.pie-legend {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  flex: 1;
+  min-width: 0;
+}
+
+.pie-legend li {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.85rem;
+}
+
+.legend-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.legend-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

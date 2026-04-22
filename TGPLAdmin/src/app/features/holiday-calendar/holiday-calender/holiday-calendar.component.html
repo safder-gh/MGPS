@@ -1,0 +1,17 @@
+<div class="container py-4">
+  <div class="row g-4">
+    <div class="col-lg-12">
+      <app-generic-calendar
+        [holidays]="data"
+        (onDateSelection)="onDateSelected($event)"
+      />
+    </div>
+  </div>
+</div>
+<app-modal modalId="editDataModal" [title]="title">
+  <app-holiday-calender-form
+    (onSave)="saveData($event)"
+    (onCancel)="onCancel()"
+    [entity]="selectedData"
+  ></app-holiday-calender-form>
+</app-modal>

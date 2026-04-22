@@ -1,0 +1,85 @@
+<div>
+  <div class="row align-items-center g-2 mt-3">
+    <!-- File Input on Left -->
+    <div class="col-md-8">
+      <input
+        #fileInput
+        type="file"
+        class="form-control"
+        accept=".xlsx,.csv"
+        (change)="onFileChange($event)"
+      />
+    </div>
+
+    <!-- Upload Button on Right -->
+    <div class="col-md-4 text-end" *ngIf="parsedData.length > 0">
+      <button
+        class="btn btn-primary"
+        (click)="dataValidated.emit(getJsonFromRenderedTable())"
+      >
+        <i class="bi bi-cloud-upload"></i> Upload
+      </button>
+    </div>
+  </div>
+
+  <!-- Show errors -->
+  <div *ngIf="errors.length > 0" class="alert alert-danger mt-2">
+    <div *ngFor="let e of errors">{{ e }}</div>
+  </div>
+
+  <!-- Show parsed data -->
+  <table
+    *ngIf="parsedData.length > 0"
+    #dataTable
+    class="table table-bordered mt-3"
+  >
+    <thead>
+      <tr>
+        <th *ngFor="let r of rules">{{ r.name }}</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let row of parsedData">
+        <td *ngFor="let r of rules">{{ getValue(row, r.name) }}</td>
+      </tr>
+    </tbody>
+  </table>
+  <div class="card mt-3 shadow-sm">
+    <div class="card-header bg-primary text-white">
+      <h5 class="m-0">Upload File Requirements</h5>
+    </div>
+
+    <div class="card-body">
+      <p class="fw-bold">
+        The uploaded Excel/CSV must contain the following fields:
+      </p>
+
+      <ul class="list-group">
+        <li
+          *ngFor="let r of rules"
+          class="list-group-item d-flex justify-content-between align-items-center"
+        >
+          <div>
+            <strong>{{ r.name }}</strong>
+            <span class="text-muted">({{ r.dataType }})</span>
+          </div>
+
+          <span
+            class="badge"
+            [ngClass]="r.required ? 'bg-danger' : 'bg-success'"
+          >
+            {{ r.required ? "Required" : "Optional" }}
+          </span>
+        </li>
+      </ul>
+    </div>
+  </div>
+</div>
+<style>
+  ul {
+    margin-left: 20px;
+  }
+  li {
+    margin-bottom: 4px;
+  }
+</style>

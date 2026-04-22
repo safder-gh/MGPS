@@ -1,0 +1,22 @@
+<div *ngIf="safeHtml" [innerHTML]="safeHtml"></div>
+
+<img *ngIf="imgSrc" [src]="imgSrc" class="img-fluid" />
+
+<iframe *ngIf="pdfSrc" [src]="pdfSrc" width="100%" height="600px"></iframe>
+
+<div *ngIf="loading" class="text-muted">Loading content...</div>
+<div *ngIf="!loading && error" class="text-danger">{{ error }}</div>
+
+<!-- Map only if slug is 'location' -->
+<div *ngIf="showMap" class="mt-4">
+  <iframe 
+    *ngIf="mapUrl"
+    [src]="mapUrl" 
+    width="100%" 
+    height="450" 
+    style="border:0;" 
+    allowfullscreen 
+    loading="lazy" 
+    referrerpolicy="no-referrer-when-downgrade">
+  </iframe>
+</div>

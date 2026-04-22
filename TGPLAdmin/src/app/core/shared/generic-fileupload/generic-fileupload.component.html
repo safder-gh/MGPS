@@ -1,0 +1,41 @@
+<div class="file-upload">
+  <!-- Existing Images -->
+  <div class="file-upload">
+    <!-- Existing Images -->
+    <div class="existing-images d-flex flex-wrap mb-3">
+      <div *ngFor="let img of existingImages">
+        <div class="image-container m-1 border rounded shadow-sm">
+          <app-generic-image-view
+            [source]="fullUrl(img.name)"
+            [id]="img.id!"
+            (onRemove)="removeExistingImage($event)"
+          />
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- New Files (with previews) -->
+  <div class="existing-images d-flex flex-wrap mb-3">
+    <div
+      *ngFor="let preview of previews; let i = index"
+      class="image-container m-1 border rounded shadow-sm"
+    >
+      <app-generic-image-view
+        [source]="preview"
+        [id]="i"
+        (onRemove)="removeFile($event)"
+      />
+    </div>
+  </div>
+
+  <div class="mt-2" (click)="$event.stopPropagation()" (mousedown)="$event.stopPropagation()" (mouseup)="$event.stopPropagation()" (focusin)="$event.stopPropagation()" (focusout)="$event.stopPropagation()">
+    <button type="button" class="btn btn-success btn-sm" (click)="triggerFileInput($event)" (mousedown)="$event.stopPropagation()">
+      <i class="bi bi-upload"></i> Add Images
+    </button>
+    <input #fileInput type="file" multiple hidden (change)="onFileSelected($event)" (click)="onFileInputClick($event)" (blur)="onFileInputBlur($event)" />
+    <div class="mt-1">
+      <small class="text-muted">Maximum file size: {{ maxFileSizeMB }}MB</small>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,221 @@
+
+
+/* Ensure card content wraps nicely */
+
+/* Make sure each line fits in card */
+.card-body span,
+.card-body strong {
+  white-space: normal;
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+
+
+/* Optional: add consistent padding */
+
+/* Fix hover visual and spacing */
+
+/* .hover-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.1);
+} */
+
+
+
+
+/* .card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.1);
+} */
+
+.card-body {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+
+}
+
+.d-flex.gap-3 {
+  gap: 1.5rem;
+  /* adds both horizontal and vertical space between cards */
+}
+
+.card {
+  border-radius: 0.75rem;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  padding: 0.25rem;
+  flex: 0 0 auto;
+}
+
+/* .card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.1);
+} */
+
+.heading-bar {
+  min-height: 45px;
+}
+
+.search-box input {
+  font-size: 0.9rem;
+}
+
+.btn i {
+  font-size: 16px;  
+}
+
+
+
+
+
+@media (max-width: 375px) {
+  .card {
+    min-width: 100%;
+  }
+
+  .card-body {
+    width: 19rem;
+  }
+
+}
+
+@media (min-width: 380px) and (max-width: 430px) {
+  .card {
+    min-width: 100%;
+  }
+
+  .card-body {
+    width: 20rem;
+  }
+
+}
+
+
+@media (min-width: 430px) and (max-width: 576px) {
+  .card {
+    min-width: 100%;
+  }
+
+  .card-body {
+    width: 18rem;
+  }
+
+  .table-responsive {
+    max-height: 700px;
+    overflow-y: auto;
+    margin-bottom: 20px;
+  }
+
+  th,
+  td {
+    /* overflow: hidden; */
+    text-overflow: ellipsis;
+  }
+
+  table {
+    table-layout: auto;
+  }
+}
+
+@media (min-width: 576px) and (max-width: 768px) {
+  .card {
+    min-width: 48%;
+  }
+
+  .card-body {
+    width: 19rem;
+  }
+
+  .table-responsive {
+    max-height: 700px;
+    overflow-y: auto;
+    margin-bottom: 20px;
+  }
+
+  th,
+  td {
+    /* overflow: hidden; */
+    text-overflow: ellipsis;
+  }
+
+  table {
+    table-layout: auto;
+  }
+
+}
+
+@media (min-width: 768px) and (max-width: 992px) {
+  .card {
+    min-width: 30%;
+  }
+
+  .card-body {
+    width: 19rem;
+  }
+}
+
+@media (min-width: 992px) and (max-width: 1025px) {
+  .card {
+    min-width: 30%;
+  }
+
+  .card-body {
+    width: 21rem;
+  }
+
+  .table-responsive {
+    max-height: 700px;
+    overflow-y: auto;
+    margin-bottom: 20px;
+  }
+
+  th,
+  td {
+    /* overflow: hidden; */
+    text-overflow: ellipsis;
+  }
+
+  table {
+    table-layout: fixed;
+  }
+
+}
+
+@media (min-width: 1025px) {
+  .card {
+    min-width: 23%;
+  }
+
+  .card-body {
+    width: 21rem;
+  }
+
+  .table-responsive {
+    max-height: 700px;
+    overflow-y: auto;
+    margin-bottom: 20px;
+  }
+
+  th,
+  td {
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  table {
+    table-layout: fixed;
+  }
+
+  .container {
+    padding: auto;
+    margin: auto;
+  }
+
+}
+
+
+@media (min-width: 1200px) {
+    .container {
+        max-width: 1360px;
+    }
+}

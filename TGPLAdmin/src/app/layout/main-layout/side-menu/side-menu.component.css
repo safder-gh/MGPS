@@ -1,0 +1,115 @@
+.sidebar {
+  width: 200px;
+  height: 100vh;
+  background: #2f3e46;
+  padding: 20px;
+  color: white;
+  position: sticky;
+  top: 0;
+}
+.content {
+  margin-left: 200px;
+  padding: 20px;
+}
+
+.expand-icon {
+  display: inline-block;
+  float: right;
+  margin-left: 8px;
+  transition: transform 0.3s ease;
+}
+
+.expand-icon i {
+  font-size: 12px;
+  color: #a7b1c2;
+}
+
+.expand-icon.expanded {
+  transform: rotate(180deg);
+}
+
+.expandable-menu.active .expand-icon i {
+  color: #ffffff;
+}
+
+.expandable-menu {
+  color: #a7b1c2 !important;
+  font-weight: 600 !important;
+  opacity: 1 !important;
+  text-shadow: none !important;
+  position: relative;
+  overflow: hidden;
+}
+
+.expandable-menu:hover {
+  color: #ffffff !important;
+  background-color: #293846 !important;
+}
+
+.expandable-menu.active {
+  color: #ffffff !important;
+  background-color: #2196F3 !important;
+}
+
+.expandable-menu .nav-label {
+  margin-right: 20px;
+}
+
+/* Better collapse/expand animation */
+.nav-second-level {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.3s ease-in-out, opacity 0.3s ease-in-out;
+  opacity: 0;
+}
+
+.nav-second-level.in {
+  max-height: 1000px;
+  opacity: 1;
+}
+
+.nav-second-level.collapse {
+  max-height: 0;
+  opacity: 0;
+}
+
+/* Ensure proper spacing for child menu items */
+.nav-second-level li a {
+  padding-left: 50px !important;
+  color: #a7b1c2;
+  transition: color 0.2s ease, background-color 0.2s ease;
+}
+
+.nav-second-level li a:hover {
+  color: #ffffff;
+  background-color: #293846;
+}
+
+.nav-second-level li a.active {
+  color: #ffffff;
+  background-color: #2196F3;
+}
+
+/* .expandable-menu.drag-over {
+  background-color: #1ab394 !important;
+  color: #ffffff !important;
+  border: 2px dashed #ffffff;
+  padding: 8px 12px;
+}
+
+.expandable-menu.drag-over .expand-icon i {
+  color: #ffffff !important;
+}
+
+.draggable-item {
+  cursor: grab;
+  user-select: none;
+}
+
+.draggable-item:active {
+  cursor: grabbing;
+}
+
+.draggable-item[draggable="true"]:hover {
+  opacity: 0.8;
+} */

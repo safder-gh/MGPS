@@ -1,0 +1,26 @@
+<div class="dashboard-page">
+  <div class="container-fluid py-4">
+    <app-dashboard-summary
+      [todayTransactionsCount]="todayTransactionsCount"
+      [todayTransactionsTrend]="todayTransactionsTrend"
+      [todayAmount]="todayAmount"
+      [todayAmountTrend]="todayAmountTrend"
+      [activeCustomers]="activeCustomers"
+    />
+
+    <div class="row g-4 mb-4">
+      <div class="col-12 col-md-6">
+        <app-dashboard-top-customers [topCustomers]="topCustomers" />
+      </div>
+      <div class="col-12 col-md-6">
+        <app-dashboard-top-pumps [topPumps]="topPumps" />
+      </div>
+    </div>
+
+    <app-dashboard-recent-transactions
+      [recentTransactions]="recentTransactions"
+      [isLoading]="isLoadingTransactions"
+      [systemHealth]="systemHealth"
+    />
+  </div>
+</div>

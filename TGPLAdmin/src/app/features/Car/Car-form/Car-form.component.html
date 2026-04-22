@@ -1,0 +1,12 @@
+<div class="col-md-12">
+  <div class="bg-white border rounded shadow-sm h-100 mb-5">
+    <app-generic-form
+      [title]="'Title'"
+      [caption]="caption"
+      [fields]="fields"
+      [model]="entity"
+      (submitForm)="handleSave($event)"
+      (cancel)="handleCancel()"
+    ></app-generic-form>
+  </div>
+</div>

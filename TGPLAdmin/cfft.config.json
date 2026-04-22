@@ -1,0 +1,25 @@
+{
+  "$schema": "https://dus4nstojanovic.github.io/create-files-from-template-base/cfft.config-schema.json",
+  "defaultTemplateName": "component",
+  "templates": [
+    {
+      "name": "component",
+      "options": {
+        "templatePath": "/.cfft.templates/roles",
+        "dirPath": "./{fileName}",
+        "fileNameTextToBeReplaced": "role",
+        "searchAndReplace": [
+          {
+            "search": "Role",
+            "replace": "{fileName}"
+          },
+          {
+            "search": "role",
+            "replace": "{fileName}",
+            "ignoreCase": true
+          }
+        ]
+      }
+    }
+  ]
+}

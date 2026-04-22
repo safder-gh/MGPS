@@ -1,0 +1,433 @@
+<div class="container my-4">
+  <div class="card col-md-12">
+    <!-- Header Bar -->
+    <div
+      class="d-flex flex-wrap justify-content-start gap-3"
+      style="align-items: stretch"
+    >
+      <div class="container">
+        <div
+          class="d-flex flex-wrap flex-md-nowrap justify-content-between align-items-center mb-4 heading-bar gap-2"
+        >
+          <!-- Title -->
+          <h2 class="fw-bold text-primary m-0 flex-shrink-0">{{ title }}</h2>
+
+          <!-- Search -->
+          <div
+            class="input-group search-box flex-grow-1 mx-md-3"
+            style="max-width: 350px"
+          >
+            <input
+              type="text"
+              class="form-control form-control-sm"
+              placeholder="Search..."
+              [(ngModel)]="searchTerm"
+              (input)="onSearch()"
+            />
+
+            <button
+              class="btn btn-primary btn-sm"
+              type="button"
+              (click)="onSearch()"
+            >
+              <i class="bi bi-search"></i>
+            </button>
+          </div>
+          <div class="btn-group ms-2" *ngIf="filters && filters.length > 0">
+            <app-generic-filter
+              #genericFilter
+              [filters]="filters"
+              [title]="title"
+              [defaultValues]="defaultValues"
+              (submitForm)="onFiltered.emit($event)"
+            ></app-generic-filter>
+          </div>
+          <button
+            *ngIf="showUpload"
+            class="btn btn-primary btn-sm"
+            type="button"
+            (click)="onUpload.emit()"
+          >
+            <i class="bi bi-file-arrow-up"></i>
+          </button>
+          <div class="dropdown">
+            <button
+              class="btn btn-secondary dropdown-toggle"
+              type="button"
+              id="dropdownMenuButton"
+              data-toggle="dropdown"
+              aria-haspopup="true"
+              aria-expanded="false"
+            >
+              <i class="bi bi-box-arrow-down"></i>
+            </button>
+            <div class="dropdown-menu" aria-labelledby="dropdownMenuButton">
+              <div class="btn-group">
+                <button
+                  class="btn btn-primary btn-sm"
+                  type="button"
+                  (click)="downloadPDF()"
+                >
+                  <i class="bi bi-filetype-pdf"></i>
+                </button>
+                <button
+                  class="btn btn-primary btn-sm"
+                  type="button"
+                  (click)="downloadWord()"
+                >
+                  <i class="bi bi-file-earmark-word"></i>
+                </button>
+                <button
+                  class="btn btn-primary btn-sm"
+                  type="button"
+                  (click)="downloadExcell()"
+                >
+                  <i class="bi bi-file-spreadsheet"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="btn-group">
+            <button
+              class="btn btn-outline-secondary btn-sm"
+              [class.active]="viewMode === 'card'"
+              (click)="setViewMode('card')"
+            >
+              <i class="bi bi-grid-3x3-gap"></i>
+            </button>
+            <button
+              class="btn btn-outline-secondary btn-sm"
+              [class.active]="viewMode === 'list'"
+              (click)="setViewMode('list')"
+            >
+              <i class="bi bi-list"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-12">
+        <div class="d-flex justify-content-between align-items-center">
+          <!-- LEFT PART -->
+          <div class="d-flex align-items-center">
+            <button
+              class="btn btn-success btn-sm d-flex align-items-center"
+              (click)="addNew()"
+              *ngIf="showAddNew"
+            >
+              <i class="bi bi-plus-lg me-1"></i> Add New
+            </button>
+          </div>
+
+          <!-- RIGHT PART -->
+          <div class="d-flex align-items-center">
+            <select
+              *ngIf="showSelectionBox"
+              #branchSelect
+              class="form-select w-100"
+              (change)="onBaseSelect($event)"
+            >
+              <option value="-1" selected disabled>Select</option>
+              <option
+                *ngFor="let base of baseList"
+                [value]="base.id"
+                [ngValue]="base.id"
+              >
+                {{ base.name }}
+              </option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div *ngIf="viewMode === 'card'" class="container">
+        <div *ngIf="filteredData.length! > 0; else noData">
+          <div
+            class="d-flex flex-wrap justify-content-start gap-3"
+            style="align-items: stretch"
+          >
+            <div
+              *ngFor="let item of filteredData"
+              class="card shadow-sm border-0 hover-card flex-grow-0"
+              style="min-width: 250px; max-width: fit-content"
+            >
+              <div class="card-header bg-light border-0 py-2">
+                <h5
+                  class="card-title mb-0 text-truncate text-primary fw-semibold"
+                >
+                  {{ getTitle(item) }}
+                </h5>
+              </div>
+
+              <div class="card-body">
+                <div
+                  *ngFor="let col of displayedColumns"
+                  class="d-flex justify-content-between align-items-center small text-muted mb-1"
+                >
+                  <ng-container
+                    *ngIf="
+                      col.fieldType == undefined ||
+                        col.fieldType == 'label' ||
+                        col.fieldType == 'icon' ||
+                        col.fieldType == 'html';
+                      else usePopover
+                    "
+                  >
+                    <strong
+                      class="me-2 text-nowrap text-truncate"
+                      style="
+                        max-width: 40%;
+                        overflow: hidden;
+                        text-overflow: ellipsis;
+                      "
+                      [title]="col.caption | titlecase"
+                    >
+                      {{ col.caption | titlecase }}:
+                    </strong>
+
+                    <span
+                      *ngIf="
+                        col.fieldType == undefined || col.fieldType == 'label'
+                      "
+                      class="text-truncate text-end flex-grow-1"
+                      style="
+                        max-width: 60%;
+                        overflow: hidden;
+                        text-overflow: ellipsis;
+                        white-space: nowrap;
+                      "
+                      [title]="getValue(item, col.field)"
+                    >
+                      {{ getValue(item, col.field) }}
+                    </span>
+                    <span *ngIf="col.fieldType == 'icon'">
+                      <i [ngClass]="item[col.field]"></i>
+                    </span>
+                    <span *ngIf="col.fieldType == 'html'">
+                      <div [innerHTML]="getHTML(item[col.field])"></div>
+                    </span>
+                  </ng-container>
+                  <ng-template #usePopover>
+                    <ng-container
+                      *ngTemplateOutlet="
+                        popover;
+                        context: {
+                          col: col,
+                          entity: item,
+                          popInfo: col.popover,
+                        }
+                      "
+                    ></ng-container>
+                  </ng-template>
+                </div>
+              </div>
+
+              <div
+                class="card-footer bg-white border-0 d-flex justify-content-between gap-2"
+              >
+                <ng-container
+                  *ngFor="
+                    let action of item['actions'] ? item['actions'] : actions
+                  "
+                >
+                  <button
+                    class="btn btn-sm flex-fill"
+                    [ngClass]="action.class || 'btn-outline-primary'"
+                    [title]="action.tooltip || action.label"
+                    *ngIf="!action.show || action.show(item)"
+                    (click)="handleAction(action, item)"
+                  >
+                    <i
+                      *ngIf="action.icon"
+                      class="bi me-1"
+                      [ngClass]="action.icon"
+                    ></i>
+                    {{ action.label }}
+                  </button>
+                </ng-container>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div *ngIf="viewMode === 'list'" class="container">
+        <div *ngIf="filteredData.length > 0; else noData">
+          <div class="table-responsive">
+            <table class="table table-striped table-hover align-middle">
+              <thead class="table-light">
+                <tr>
+                  <th *ngFor="let col of displayedColumns">
+                    {{ col.caption | titlecase }}
+                  </th>
+                  <th class="text-end" *ngIf="actions && actions.length > 0">
+                    Actions
+                  </th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr *ngFor="let item of filteredData">
+                  <td
+                    *ngFor="let col of displayedColumns"
+                    [ngSwitch]="col.fieldType"
+                  >
+                    <!-- Default / Label -->
+                    <ng-container *ngSwitchCase="'label'">
+                      {{ getValue(item, col.field) }}
+                    </ng-container>
+
+                    <!-- Popover -->
+                    <ng-container *ngSwitchCase="'popover'">
+                      <ng-container
+                        *ngTemplateOutlet="
+                          popover;
+                          context: {
+                            col: col,
+                            entity: item,
+                            popInfo: col.popover,
+                          }
+                        "
+                      ></ng-container>
+                    </ng-container>
+                    <app-rating-view
+                      *ngSwitchCase="'rating'"
+                      [rating]="item[col.field]"
+                    ></app-rating-view>
+                    <!-- Other possible field types -->
+                    <ng-container *ngSwitchCase="'date'">
+                      {{ item[col.field] | date: "mediumDate" }}
+                    </ng-container>
+
+                    <ng-container *ngSwitchCase="'icon'">
+                      <i [ngClass]="item[col.field]"></i>
+                    </ng-container>
+                    <ng-container *ngSwitchCase="'image'">
+                      <img
+                        [src]="getWithUrl(item[col.field])"
+                        width="100px"
+                        alt=""
+                      />
+                    </ng-container>
+                    <ng-container *ngSwitchCase="'html'">
+                      <div [innerHTML]="item[col.field]"></div>
+                    </ng-container>
+
+                    <!-- Default fallback -->
+                    <ng-container *ngSwitchDefault>
+                      {{ getValue(item, col.field) }}
+                    </ng-container>
+                  </td>
+
+                  <!-- <td class="text-end">
+                    <ng-container *ngFor="let action of actions">
+                      <button
+                        class="btn btn-sm flex-fill"
+                        [ngClass]="action.class || 'btn-outline-primary'"
+                        [title]="action.tooltip || action.label"
+                        *ngIf="!action.show || action.show(item)"
+                        (click)="handleAction(action, item)"
+                      >
+                        <i
+                          *ngIf="action.icon"
+                          class="bi me-1"
+                          [ngClass]="action.icon"
+                        ></i>
+                        {{ action.label }}
+                      </button>
+                    </ng-container>
+                  </td> -->
+                  <td
+                    class="text-end"
+                    style="display: flex; justify-content: flex-end"
+                  >
+                    <ng-container
+                      *ngFor="
+                        let action of item['actions']
+                          ? item['actions']
+                          : actions
+                      "
+                    >
+                      <button
+                        class="btn btn-sm"
+                        [ngClass]="action.class || 'btn-outline-primary'"
+                        [title]="action.tooltip || action.label"
+                        *ngIf="!action.show || action.show(item)"
+                        (click)="handleAction(action, item)"
+                        style="
+                          display: flex;
+                          align-items: center;
+                          justify-content: center;
+                          padding: 5px;
+                        "
+                      >
+                        <i
+                          *ngIf="action.icon"
+                          class="bi"
+                          [ngClass]="action.icon"
+                        ></i>
+                      </button>
+                    </ng-container>
+                  </td>
+                </tr>
+              </tbody>
+              <tfoot>
+                <th *ngFor="let col of displayedColumns">
+                  {{ getFooter(col) }}
+                </th>
+              </tfoot>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- No Data Template -->
+<ng-template #noData>
+  <div
+    class="text-center py-5 no-data border border-2 border-dashed rounded-3"
+    *ngIf="!showAddNew"
+  >
+    <i class="bi bi-inbox-fill text-secondary fs-1 mb-3 d-block"></i>
+    <h5 class="text-muted">No Records Found</h5>
+  </div>
+  <div
+    class="text-center py-5 no-data border border-2 border-dashed rounded-3"
+    *ngIf="showAddNew"
+  >
+    <i class="bi bi-inbox-fill text-secondary fs-1 mb-3 d-block"></i>
+    <h5 class="text-muted">No Records Found</h5>
+    <p class="text-secondary small mb-3">
+      Start by adding a new {{ title | lowercase }} record.
+    </p>
+    <button class="btn btn-outline-success btn-sm" (click)="addNew()">
+      <i class="bi bi-plus-lg"></i> Add New
+    </button>
+  </div>
+</ng-template>
+
+<ng-template #popover let-col="col" let-entity="entity" let-popInfo="popInfo">
+  <strong
+    *ngIf="viewMode === 'card'"
+    class="me-2 text-nowrap text-truncate"
+    style="max-width: 40%; overflow: hidden; text-overflow: ellipsis"
+    [title]="col.caption | titlecase"
+  >
+    {{ col.caption | titlecase }}:
+  </strong>
+  <span
+    class="text-truncate text-end flex-grow-1"
+    style="
+      max-width: 60%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    "
+  >
+    <app-generic-popover
+      [caption]="getPopoverCaption(col)"
+      [entity]="entity"
+      [popInfo]="popInfo"
+    ></app-generic-popover>
+  </span>
+</ng-template>

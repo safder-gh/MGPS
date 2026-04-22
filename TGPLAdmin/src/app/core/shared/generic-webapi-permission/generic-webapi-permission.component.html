@@ -1,0 +1,54 @@
+<!-- Tabs -->
+<ul class="nav nav-tabs" *ngIf="groups.length">
+  <li class="nav-item" *ngFor="let group of groups">
+    <a
+      href="javascript:void(0)"
+      class="nav-link"
+      [ngClass]="{
+        'active fw-bold bg-light text-dark border-bottom-0':
+          activeTab === group,
+      }"
+      (click)="activeTab = group"
+    >
+      {{ group }}
+    </a>
+  </li>
+</ul>
+
+<!-- Tab Content -->
+<div class="mt-3" *ngIf="activeTab">
+  <div class="mb-2">
+    <button
+      class="btn btn-sm btn-outline-success"
+      (click)="selectAll(activeTab)"
+    >
+      Select All
+    </button>
+
+    <button
+      class="btn btn-sm btn-outline-danger ms-2"
+      (click)="unselectAll(activeTab)"
+    >
+      Unselect All
+    </button>
+  </div>
+
+  <div *ngFor="let item of groupedData[activeTab]">
+    <div class="form-check">
+      <input
+        type="checkbox"
+        class="form-check-input"
+        [(ngModel)]="item.allowed"
+      />
+
+      <label class="form-check-label">
+        {{ item[labelField] }}
+      </label>
+    </div>
+  </div>
+</div>
+
+<!-- Save -->
+<!-- <div class="mt-3">
+  <button class="btn btn-primary" (click)="onSave()">Save Changes</button>
+</div> -->

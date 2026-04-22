@@ -1,0 +1,83 @@
+<div class="today-activity-strip mb-4">
+  <div class="d-flex align-items-center flex-wrap" style="gap: 2rem;">
+    <div class="activity-item me-4">
+      <span class="activity-label">Today:</span>
+      <span class="activity-value ms-2">{{ formatNumber(todayTransactionsCount) }} transactions</span>
+    </div>
+    <div class="activity-item me-4">
+      <span class="activity-label">Amount:</span>
+      <span class="activity-value ms-2">Rs {{ formatNumber(todayAmount) }}</span>
+    </div>
+    <div class="activity-item">
+      <span class="activity-label">Active Customers:</span>
+      <span class="activity-value ms-2">{{ formatNumber(activeCustomers) }}</span>
+    </div>
+  </div>
+</div>
+
+<div class="row g-3 mb-4">
+  <div class="col-12 col-sm-6 col-lg-4 col-xl">
+    <div class="card summary-card">
+      <div class="card-body">
+        <div class="d-flex justify-content-between align-items-center">
+          <div>
+            <h6 class="text-muted mb-2 small text-uppercase">Today Total Transactions</h6>
+            <h3 class="mb-0 fw-bold">{{ formatNumber(todayTransactionsCount) }}</h3>
+            <div class="trend-indicator mt-2">
+              <i class="bi" [ngClass]="getTrendIcon(todayTransactionsTrend)"></i>
+              <span [ngClass]="getTrendClass(todayTransactionsTrend)">
+                {{ todayTransactionsTrend.isPositive ? '+' : '' }}{{ todayTransactionsTrend.changePercent.toFixed(1) }}%
+              </span>
+              <span class="text-muted small"> from yesterday</span>
+            </div>
+          </div>
+          <div class="summary-icon bg-primary">
+            <i class="bi bi-calendar-check"></i>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-12 col-sm-6 col-lg-4 col-xl">
+    <div class="card summary-card">
+      <div class="card-body">
+        <div class="d-flex justify-content-between align-items-center">
+          <div>
+            <h6 class="text-muted mb-2 small text-uppercase">Today Total Amount</h6>
+            <h3 class="mb-0 fw-bold text-primary">{{ formatNumber(todayAmount) }}</h3>
+            <div class="trend-indicator mt-2">
+              <i class="bi" [ngClass]="getTrendIcon(todayAmountTrend)"></i>
+              <span [ngClass]="getTrendClass(todayAmountTrend)">
+                {{ todayAmountTrend.isPositive ? '+' : '' }}{{ todayAmountTrend.changePercent.toFixed(1) }}%
+              </span>
+              <span class="text-muted small"> from yesterday</span>
+            </div>
+          </div>
+          <div class="summary-icon bg-info">
+            <i class="bi bi-cash-stack"></i>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-12 col-sm-6 col-lg-4 col-xl">
+    <div class="card summary-card">
+      <div class="card-body">
+        <div class="d-flex justify-content-between align-items-center">
+          <div>
+            <h6 class="text-muted mb-2 small text-uppercase">Active Customers</h6>
+            <h3 class="mb-0 fw-bold">{{ formatNumber(activeCustomers) }}</h3>
+            <div class="text-muted small mt-2">
+              Total active customers
+            </div>
+          </div>
+          <div class="summary-icon bg-warning">
+            <i class="bi bi-people"></i>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

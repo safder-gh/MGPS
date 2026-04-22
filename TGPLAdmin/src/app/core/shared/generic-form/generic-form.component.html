@@ -1,0 +1,166 @@
+<form
+  [formGroup]="form"
+  (ngSubmit)="onSubmit()"
+  class="p-3 border rounded shadow-sm bg-light"
+>
+  <div class="container mb-3" *ngFor="let field of fields">
+    <div class="row">
+      <div class="col-md-6">
+        <label *ngIf="field.type != 'hidden'" class="form-label fw-bold"
+          >{{ field.label
+          }}<span *ngIf="field.required" class="text-danger ms-1"
+            >*</span
+          ></label
+        >
+      </div>
+      <div class="col-md-6">
+        <ng-container [ngSwitch]="field.type">
+          <input
+            [readonly]="field.readOnly"
+            *ngSwitchCase="'text'"
+            class="form-control"
+            [formControlName]="field.key.toString()"
+            type="text"
+          />
+          <input
+            *ngSwitchCase="'email'"
+            class="form-control"
+            [formControlName]="field.key.toString()"
+            type="email"
+          />
+          <input
+            *ngSwitchCase="'password'"
+            class="form-control"
+            [formControlName]="field.key.toString()"
+            type="password"
+          />
+          <input
+            *ngSwitchCase="'number'"
+            class="form-control"
+            [formControlName]="field.key.toString()"
+            type="number"
+          />
+          <input
+            *ngSwitchCase="'date'"
+            [readonly]="field.readOnly"
+            class="form-control"
+            [formControlName]="field.key.toString()"
+            type="date"
+          />
+          <input
+            *ngSwitchCase="'hidden'"
+            class="form-control"
+            [formControlName]="field.key.toString()"
+            type="hidden"
+          />
+          <textarea
+            *ngSwitchCase="'longtext'"
+            [readonly]="field.readOnly"
+            class="form-control"
+            [formControlName]="field.key.toString()"
+          >
+          </textarea>
+          <div class="NgxEditor__Wrapper" *ngSwitchCase="'richtextbox'">
+            <ngx-editor-menu
+              [editor]="editors[field.key.toString()]"
+              [toolbar]="toolbar"
+            ></ngx-editor-menu>
+
+            <ngx-editor
+              [editor]="editors[field.key.toString()]"
+              [formControlName]="field.key.toString()"
+              placeholder="Type here..."
+            ></ngx-editor>
+          </div>
+          <select
+            *ngSwitchCase="'select'"
+            class="form-select w-100"
+            [id]="field.key.toString()"
+            [formControlName]="field.key.toString()"
+          >
+            <option
+              *ngIf="!(field.required && field.options?.length == 1)"
+              value="{{ emptySelectionValue }}"
+            >
+              {{ emptySelectionText }}
+            </option>
+            <option
+              *ngFor="let opt of field.options"
+              [value]="getOptionValue(opt, field)"
+            >
+              {{ getOptionLabel(opt, field.selectInfo!) }}
+            </option>
+          </select>
+
+          <div *ngSwitchCase="'checkbox'" class="form-check">
+            <input
+              class="form-check-input"
+              type="checkbox"
+              [formControlName]="field.key.toString()"
+            />
+          </div>
+          <div *ngSwitchCase="'fileupload'">
+            <app-generic-file-upload
+              [formControlName]="field.key.toString()"
+              [existingImages]="field.options!"
+              (imageRemoved)="
+                onImageRemoved(`rem${field.key.toString()}`, $event)
+              "
+            >
+              ></app-generic-file-upload
+            >
+          </div>
+          <div *ngSwitchCase="'documents'">
+            <app-generic-document-upload
+              [documents]="form.get(field.key.toString())?.value"
+              formControlName="documents"
+              (documentRemoved)="
+                onDocumentRemoved('deletedDocumentIds', $event)
+              "
+            >
+            </app-generic-document-upload>
+          </div>
+        </ng-container>
+      </div>
+    </div>
+
+    <div
+      class="text-danger small"
+      *ngIf="
+        (submitted || form.controls[field.key.toString()].touched) &&
+        form.controls[field.key.toString()].invalid
+      "
+    >
+      <ng-container
+        *ngIf="form.controls[field.key.toString()].errors?.['required']"
+      >
+        {{ field.label }} is required
+      </ng-container>
+
+      <ng-container
+        *ngIf="form.controls[field.key.toString()].errors?.['email']"
+      >
+        Please enter a valid {{ field.label }}.
+      </ng-container>
+    </div>
+  </div>
+
+  <div class="d-flex justify-content-between gap-3 mt-3">
+    <button
+      class="btn btn-secondary"
+      *ngIf="showCancell"
+      type="button"
+      (click)="onCancel()"
+    >
+      Cancel
+    </button>
+    <button class="btn btn-primary" type="submit">
+      {{ caption }}
+    </button>
+  </div>
+</form>
+<app-location-picker
+  #locationPicker
+  *ngIf="showMap"
+  (locationSelected)="getLocation($event)"
+></app-location-picker>

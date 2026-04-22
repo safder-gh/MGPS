@@ -1,0 +1,219 @@
+<div class="transaction-page">
+  <div class="container-fluid py-4">
+    <!-- Page Header -->
+    <div class="d-flex flex-wrap flex-md-nowrap justify-content-between align-items-center mb-4 heading-bar gap-2">
+      <h2 class="fw-bold text-primary m-0 flex-shrink-0">Transaction Management</h2>
+    </div>
+
+    <!-- Top Section: Filters and Selection -->
+    <div class="card filter-card mb-4">
+      <div class="card-header bg-secondary text-white">
+        <h5 class="mb-0">
+          <i class="bi bi-funnel me-2"></i>Select Customer & Filters
+        </h5>
+      </div>
+      <div class="card-body">
+        <div class="row g-3">
+          <!-- Customer Dropdown -->
+          <div class="col-12 col-sm-6 col-md-3">
+            <label for="customerSelect" class="form-label fw-semibold">
+              <i class="bi bi-person me-1"></i>Customer
+            </label>
+            <select
+              id="customerSelect"
+              class="form-select"
+              [(ngModel)]="selectedCustomerId"
+              (change)="onCustomerChange()"
+              [disabled]="isLoadingCustomers"
+            >
+              <option [ngValue]="null">Select Customer</option>
+              <option [ngValue]="-1">All Customers</option>
+              <option
+                *ngFor="let customer of customers; trackBy: trackByCustomerId"
+                [ngValue]="customer.id"
+              >
+                {{ customer.userFriendlyName || customer.name }}
+              </option>
+            </select>
+          </div>
+
+          <!-- Fleet Dropdown -->
+          <div class="col-12 col-sm-6 col-md-3">
+            <label for="fleetSelect" class="form-label fw-semibold">
+              <i class="bi bi-truck me-1"></i>Fleet
+            </label>
+            <select
+              id="fleetSelect"
+              class="form-select"
+              [(ngModel)]="selectedFleetId"
+              (change)="onFleetChange()"
+              [disabled]="selectedCustomerId == null || isLoadingFleets"
+            >
+              <option [ngValue]="null">All Fleets</option>
+              <option *ngFor="let fleet of fleets; trackBy: trackByFleetId" [ngValue]="fleet.id">
+                {{ fleet.name }}
+              </option>
+            </select>
+            <div
+              *ngIf="selectedCustomerId != null && fleets.length === 0 && !isLoadingFleets"
+              class="form-text text-muted"
+            >
+              <span *ngIf="selectedCustomerId === -1">No fleets available</span>
+              <span *ngIf="selectedCustomerId !== -1">No fleets available for this customer</span>
+            </div>
+          </div>
+
+          <!-- Card Dropdown -->
+          <div class="col-12 col-sm-6 col-md-3">
+            <label for="cardSelect" class="form-label fw-semibold">
+              <i class="bi bi-credit-card me-1"></i>Card
+              <span class="text-muted small" *ngIf="!selectedFleetId">
+                (Select fleet first)
+              </span>
+            </label>
+            <select
+              id="cardSelect"
+              class="form-select"
+              [(ngModel)]="selectedCardId"
+              [disabled]="!selectedFleetId || isLoadingCards || cards.length === 0"
+            >
+              <option [ngValue]="null">All Cards</option>
+              <option *ngFor="let card of cards; trackBy: trackByCardId" [ngValue]="card.id">
+                {{ card.cardNumber || 'N/A' }} - {{ card.cradHolderName || 'N/A' }}
+              </option>
+            </select>
+            <div
+              *ngIf="selectedFleetId && cards.length === 0 && !isLoadingCards"
+              class="form-text text-muted"
+            >
+              No cards available for this fleet
+            </div>
+          </div>
+
+          <!-- From Date Filter -->
+          <div class="col-12 col-sm-6 col-md-3">
+            <label for="fromDateSelect" class="form-label fw-semibold">
+              <i class="bi bi-calendar-event me-1"></i>From Date
+            </label>
+            <input
+              id="fromDateSelect"
+              type="date"
+              class="form-control"
+              [(ngModel)]="fromDate"
+              (change)="onDateChange()"
+            />
+          </div>
+
+          <!-- To Date Filter -->
+          <div class="col-12 col-sm-6 col-md-3">
+            <label for="toDateSelect" class="form-label fw-semibold">
+              <i class="bi bi-calendar-check me-1"></i>To Date
+            </label>
+            <input
+              id="toDateSelect"
+              type="date"
+              class="form-control"
+              [(ngModel)]="toDate"
+              (change)="onDateChange()"
+              [class.is-invalid]="dateRangeError"
+            />
+            <div *ngIf="dateRangeError" class="invalid-feedback d-block">
+              {{ dateRangeError }}
+            </div>
+          </div>
+
+          <!-- View Transactions Button -->
+          <div class="col-12 col-sm-6 col-md-3 d-flex align-items-end">
+            <button
+              class="btn btn-primary w-100"
+              (click)="viewTransactions()"
+              [disabled]="isLoadingTransactions || !!dateRangeError || !canViewTransactions()"
+            >
+              <i class="bi bi-search me-2"></i>
+              View Transactions
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Transactions Table Section -->
+    <div class="card transactions-card" *ngIf="showTransactions">
+      <div class="card-header bg-secondary text-white">
+        <h5 class="mb-0">
+          <i class="bi bi-receipt me-2"></i>Transaction Records
+          <span class="badge bg-light text-dark ms-2">{{ transactions.length }}</span>
+        </h5>
+      </div>
+      <div class="card-body">
+        <!-- Transactions Table -->
+        <div>
+          <div
+            *ngIf="transactions.length === 0"
+            class="text-center py-5"
+          >
+            <i class="bi bi-inbox display-4 text-muted"></i>
+            <p class="text-muted mt-3">No transactions found</p>
+            <p class="text-muted small">
+              Try selecting different filters or check back later
+            </p>
+          </div>
+
+          <div *ngIf="transactions.length > 0" class="table-responsive">
+            <table class="table table-striped table-hover align-middle">
+              <thead class="table-secondary">
+                <tr>
+                  <th>Date</th>
+                  <th>Card Number</th>
+                  <th>Customer Name</th>
+                  <th>Product Name</th>
+                  <th>Total Amount</th>
+                  <th>Discount</th>
+                  <th>Type</th>
+                  <th>Earned Points</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr *ngFor="let transaction of transactions; trackBy: trackByTransactionId">
+                  <td>
+                    <i class="bi bi-calendar3 me-1"></i>
+                    <span>{{ transaction.transactionDate || 'N/A' }}</span>
+                  </td>
+                  <td>
+                    <code>{{ transaction.embossline || transaction.embossLine || transaction.cardNumber || 'N/A' }}</code>
+                  </td>
+                  <td><span>{{ transaction.customerName || 'N/A' }}</span></td>
+                  <td>
+                    <strong><span>{{ transaction.productName || transaction.product || 'N/A' }}</span></strong>
+                  </td>
+                  <td>
+                    <strong class="text-primary">
+                      <span>{{ transaction.newTotalAmount || transaction.totalAmount || 0 }}</span>
+                    </strong>
+                  </td>
+                  <td>
+                    <span>{{ transaction.discountAmount || transaction.discount || 0 }}</span>
+                  </td>
+                  <td>
+                    <span>{{ transaction.transactionType || 'N/A' }}</span>
+                  </td>
+                  <td>
+                    <span
+                      *ngIf="transaction.earnedPoints && transaction.earnedPoints > 0"
+                      class="badge bg-success"
+                    >
+                      +{{ transaction.earnedPoints }}
+                    </span>
+                    <span *ngIf="!transaction.earnedPoints || transaction.earnedPoints === 0">
+                      -
+                    </span>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

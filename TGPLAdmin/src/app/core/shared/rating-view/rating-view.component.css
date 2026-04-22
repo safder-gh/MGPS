@@ -1,0 +1,13 @@
+.rating {
+  display: flex;
+}
+
+.star {
+  font-size: 20px;
+  color: #ccc;
+  margin-right: 4px;
+}
+
+.star.filled {
+  color: #ffc107; /* gold */
+}

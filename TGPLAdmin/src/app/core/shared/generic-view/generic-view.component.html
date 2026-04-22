@@ -1,0 +1,78 @@
+<div class="card">
+  <div class="card-body">
+    <!-- ARRAY MODEL -->
+    <ng-container *ngIf="isArray; else singleModel">
+      <div class="row g-3 mb-3" *ngFor="let item of model; let i = index">
+        <div class="col-12">
+          <div
+            class="bg-opacity-10 text-white text-center fw-bold py-2 rounded"
+          >
+            <ng-container *ngIf="isUrl(item); else plainHeader">
+              <button
+                class="btn btn-secondary"
+                type="button"
+                (click)="onHeaderClick(item)"
+              >
+                {{ getHeader(item) }}
+              </button>
+              <!-- <a
+                (click)="onHeaderClick(item)"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="text-decoration-none fw-bold"
+              >
+                {{ getHeader(item) }}
+              </a> -->
+            </ng-container>
+
+            <!-- Plain text fallback -->
+            <ng-template #plainHeader>
+              {{ getHeader(item) }}
+            </ng-template>
+          </div>
+        </div>
+
+        <div
+          class="col-md-6"
+          *ngFor="let f of fields"
+          [class.d-none]="f.type === 'hidden'"
+        >
+          <div class="border rounded p-2 bg-light d-flex">
+            <label class="fw-bold">{{ f.label }}: &nbsp;&nbsp;&nbsp;</label>
+            <label class="fw-bold">{{ item[f.key] }}</label>
+          </div>
+        </div>
+      </div>
+    </ng-container>
+
+    <!-- SINGLE MODEL -->
+    <ng-template #singleModel>
+      <div class="row g-3" *ngIf="model">
+        <div
+          class="col-md-6"
+          *ngFor="let f of fields"
+          [class.d-none]="f.type === 'hidden'"
+        >
+          <div class="border rounded p-2 bg-light">
+            <label class="fw-bold">{{ f.label }}</label>
+            <div>{{ model[f.key] }}</div>
+          </div>
+        </div>
+      </div>
+    </ng-template>
+  </div>
+</div>
+
+<div class="d-flex justify-content-between gap-3 mt-3">
+  <button class="btn btn-secondary" type="button" (click)="onCancel()">
+    Cancel
+  </button>
+  <button
+    *ngIf="caption != ''"
+    class="btn btn-secondary"
+    type="button"
+    (click)="onOtherButton.emit()"
+  >
+    {{ caption }}
+  </button>
+</div>

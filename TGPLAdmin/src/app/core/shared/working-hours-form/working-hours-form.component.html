@@ -1,0 +1,63 @@
+<!-- working-hours-form.component.html -->
+<form [formGroup]="form" (ngSubmit)="onSave()">
+  <div formArrayName="hours" class="table-responsive">
+    <table class="table table-bordered align-middle">
+      <thead class="table-light">
+        <tr>
+          <th>Day</th>
+          <th>Time Slots</th>
+          <th>Closed</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr
+          *ngFor="let group of hoursArray.controls; let i = index"
+          [formGroupName]="i"
+        >
+          <td class="fw-bold">{{ group.value.dayOfWeek }}</td>
+          <td>
+            <div
+              formArrayName="timeSlots"
+              *ngFor="let slot of timeSlotsArray(i).controls; let j = index"
+              [formGroupName]="j"
+              class="d-flex align-items-center gap-2 mb-2"
+            >
+              <input
+                type="time"
+                class="form-control"
+                formControlName="start"
+                [disabled]="group.value.closed"
+              />
+              <span>–</span>
+              <input
+                type="time"
+                class="form-control"
+                formControlName="end"
+                [disabled]="group.value.closed"
+              />
+              <button
+                type="button"
+                class="btn btn-outline-danger btn-sm"
+                (click)="removeTimeSlot(i, j)"
+                *ngIf="!group.value.closed"
+              >
+                <i class="bi bi-x"></i>
+              </button>
+            </div>
+            <button
+              type="button"
+              class="btn btn-outline-primary btn-sm"
+              (click)="addTimeSlot(i)"
+              *ngIf="!group.value.closed"
+            >
+              + Add Slot
+            </button>
+          </td>
+          <td class="text-center">
+            <input type="checkbox" formControlName="closed" />
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</form>

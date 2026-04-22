@@ -1,0 +1,32 @@
+<div class="container">
+  <div class="row g-3 align-items-start">
+    <!-- Left Column -->
+
+    <div class="col-md-3">
+      <div class="bg-light border rounded shadow-sm h-100">
+        <app-generic-checkbox-list
+          #genericList
+          [items]="roles"
+          displayProp="name"
+          valueProp="id"
+          mode="checkbox"
+          Title="Roles"
+          [selectedValues]="selectedRouteIds"
+        >
+        </app-generic-checkbox-list>
+      </div>
+    </div>
+
+    <!-- Right Column -->
+    <div class="col-md-9">
+      <div class="bg-white border rounded shadow-sm h-100">
+        <app-generic-form
+          [fields]="fields"
+          [model]="entity"
+          (submitForm)="handleSave($event)"
+          (cancel)="handleCancel()"
+        ></app-generic-form>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,33 @@
+<div class="row">
+  <div class="col-md-12 mb-3" *ngFor="let doc of documents">
+    <label class="font-weight-bold">
+      {{ doc.docType }}
+    </label>
+
+    <div class="input-group">
+      <input
+        type="file"
+        class="form-control"
+        (change)="onFileChange($event, doc)"
+      />
+
+      <div class="input-group-append" *ngIf="doc.documentUrl">
+        <a
+          class="btn btn-info"
+          [href]="getWithUrl(doc.documentUrl)"
+          target="_blank"
+        >
+          View
+        </a>
+
+        <button
+          class="btn btn-danger"
+          (click)="removeExisting(doc)"
+          type="button"
+        >
+          Delete
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

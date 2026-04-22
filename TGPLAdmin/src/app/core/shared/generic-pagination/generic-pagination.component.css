@@ -1,0 +1,43 @@
+.pagination-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.5rem 0 0.75rem 0;
+  border-top: 1px solid #e9ecef;
+}
+
+.pagination-left {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.pagination-info {
+  font-size: 0.875rem;
+}
+
+.pagination-right {
+  display: flex;
+  align-items: center;
+  margin-left: auto;
+}
+
+/* Bootstrap-style pagination: ensure links don’t navigate and look correct */
+.pagination-bar .page-link {
+  cursor: pointer;
+  user-select: none;
+}
+
+@media (max-width: 768px) {
+  .pagination-bar {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .pagination-left .ms-3 {
+    margin-left: 0 !important;
+    margin-top: 0.5rem;
+  }
+}

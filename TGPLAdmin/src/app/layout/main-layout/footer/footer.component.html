@@ -1,0 +1,19 @@
+<div class="footer">
+  <div class="footer-left">
+    <strong>Copyright</strong> Mak Global PS &copy; 2025-2030
+    &nbsp;&nbsp;&nbsp;<a [routerLink]="'dashboard'" class="link">Dashboard</a>
+
+    <ng-container
+      *ngFor="let page of data"
+      routerLinkActive="active"
+      [routerLinkActiveOptions]="{ exact: true }"
+    >
+      &nbsp;&nbsp;&nbsp;
+      <a [routerLink]="page.page" class="link">
+        {{ page.title }}
+      </a>
+    </ng-container>
+  </div>
+
+  <div class="footer-right">V{{ version }}</div>
+</div>

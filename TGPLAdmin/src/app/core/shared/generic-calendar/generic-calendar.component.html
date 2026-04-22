@@ -1,0 +1,91 @@
+<div class="card shadow-sm border-0">
+  <div
+    class="card-header text-white d-flex justify-content-between align-items-center header"
+  >
+    <button class="btn btn-light btn-sm" (click)="backPrevMonth()">‹</button>
+    <h5 class="mb-0">{{ monthName }} {{ currentYear }}</h5>
+    <h5 class="mb-0">{{ nextMonthName }} {{ nextYear }}</h5>
+    <button class="btn btn-light btn-sm" (click)="moveNextMonth()">›</button>
+  </div>
+  <div class="card-body p-0">
+    <div class="con">
+      <div class="row">
+        <div class="col-md-6">
+          <table class="table table-bordered calendar mb-0">
+            <thead class="table-light text-center">
+              <tr>
+                <th
+                  *ngFor="
+                    let d of ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat']
+                  "
+                >
+                  {{ d }}
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let week of weeks">
+                <td
+                  *ngFor="let day of week"
+                  [ngClass]="{
+                    'bg-holiday': isHoliday(day.date),
+                    'table-light': isBackDate(day.date),
+                    'text-muted': !day.date
+                  }"
+                  class="text-center align-middle"
+                  style="height: 80px"
+                  (click)="emitDate(day.date)"
+                >
+                  <div *ngIf="day.date" title="{{ day.date.toDateString() }}">
+                    <strong>{{ day.day == 0 ? "" : day.day }}</strong
+                    ><br />
+                    <small *ngIf="isHoliday(day.date)" class="text-success">
+                      {{ getHolidayName(day.date) }}
+                    </small>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="col-md-6">
+          <table class="table table-bordered calendar mb-0">
+            <thead class="table-light text-center">
+              <tr>
+                <th
+                  *ngFor="
+                    let d of ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat']
+                  "
+                >
+                  {{ d }}
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let week of nextWeeks">
+                <td
+                  *ngFor="let day of week"
+                  [ngClass]="{
+                    'bg-holiday': isHoliday(day.date),
+                    'text-muted': !day.date
+                  }"
+                  class="text-center align-middle"
+                  style="height: 80px"
+                  (click)="emitDate(day.date)"
+                >
+                  <div *ngIf="day.date" title="{{ day.date.toDateString() }}">
+                    <strong>{{ day.day == 0 ? "" : day.day }}</strong
+                    ><br />
+                    <small *ngIf="isHoliday(day.date)" class="text-success">
+                      {{ getHolidayName(day.date) }}
+                    </small>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
